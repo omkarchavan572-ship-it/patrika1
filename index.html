@@ -11,6 +11,7 @@
   <meta property="og:description" content="Tap to open the Wedding Invitation • 18th &amp; 19th Dec 2026 • Mahasainik Darbar Hall, Kolhapur" />
   <meta property="og:image" content="assets/ah-logo.png" />
   <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preload" as="image" href="assets/cover-envelope.jpg" />
   <link rel="preload" as="image" href="assets/ah-logo.png" />
   <link rel="preload" as="image" href="assets/hero-palace-bg.jpg" />
   <!-- Tailwind CSS -->
@@ -97,14 +98,13 @@
     }
 
     /* =========================================================
-       OUTSIDE ENVELOPE (CHAMPAGNE-GOLD + DAMASK + PEARLS + WAX SEAL)
+       OUTSIDE ENVELOPE (EXACT REFERENCE ARTWORK + 3D FLAP OPEN)
        ========================================================= */
     .envelope-layer {
       position: absolute;
       inset: 0;
       z-index: 40;
       perspective: 1400px;
-      background: linear-gradient(180deg, #baa86e 0%, #dfd19e 24%, #e5d8aa 75%, #c5b378 100%);
       transition: opacity 0.8s ease 0.75s, visibility 0.8s ease 0.75s;
     }
 
@@ -114,19 +114,34 @@
       pointer-events: none;
     }
 
+    .envelope-still {
+      position: absolute;
+      inset: 0;
+      background-image: url('assets/cover-envelope.jpg');
+      background-size: 100% 100%;
+      background-repeat: no-repeat;
+      z-index: 6;
+      pointer-events: none;
+    }
+
+    .envelope-layer.opened .envelope-still {
+      opacity: 0;
+      visibility: hidden;
+    }
+
     .flap {
       position: absolute;
       inset: 0;
+      background-image: url('assets/cover-envelope.jpg');
+      background-size: 100% 100%;
+      background-repeat: no-repeat;
       transition: transform 1.05s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.9s ease;
       will-change: transform;
     }
 
     /* Lower Triangle Flap */
     .flap-bottom {
-      clip-path: polygon(0 72%, 50% 52%, 100% 72%, 100% 100%, 0 100%);
-      background:
-        linear-gradient(180deg, rgba(255, 250, 232, 0.28) 0%, rgba(185, 165, 108, 0.12) 100%),
-        linear-gradient(160deg, #e7dbb0 0%, #d4c38a 60%, #c1af75 100%);
+      clip-path: polygon(0 72.3%, 50% 52.25%, 100% 72.3%, 100% 100%, 0 100%);
       z-index: 3;
       transform-origin: bottom center;
     }
@@ -136,8 +151,7 @@
 
     /* Left Flap */
     .flap-left {
-      clip-path: polygon(0 32%, 50% 52%, 0 72%);
-      background: linear-gradient(125deg, #cbb97e 0%, #e4d8ab 70%, #d2c18a 100%);
+      clip-path: polygon(0 32.4%, 50% 52.25%, 0 72.3%);
       z-index: 2;
       transform-origin: left center;
     }
@@ -147,8 +161,7 @@
 
     /* Right Flap */
     .flap-right {
-      clip-path: polygon(100% 32%, 50% 52%, 100% 72%);
-      background: linear-gradient(235deg, #cbb97e 0%, #e4d8ab 70%, #d2c18a 100%);
+      clip-path: polygon(100% 32.4%, 50% 52.25%, 100% 72.3%);
       z-index: 2;
       transform-origin: right center;
     }
@@ -156,87 +169,69 @@
       transform: rotateY(120deg) translateX(30px);
     }
 
-    /* Top Flap with Embossed Damask Motif */
+    /* Top Flap */
     .flap-top {
-      clip-path: polygon(0 0, 100% 0, 100% 32%, 50% 52%, 0 32%);
-      background:
-        radial-gradient(circle at 50% 36%, rgba(252, 245, 218, 0.35) 0%, transparent 65%),
-        linear-gradient(180deg, #9d8b55 0%, #c4b378 24%, #dfd09d 68%, #d2c189 100%);
+      clip-path: polygon(0 0, 100% 0, 100% 32.4%, 50% 52.25%, 0 32.4%);
       z-index: 4;
       transform-origin: top center;
-      filter: drop-shadow(0 10px 16px rgba(68, 52, 22, 0.32));
+      filter: drop-shadow(0 10px 16px rgba(68, 52, 22, 0.28));
     }
     .envelope-layer.opened .flap-top {
       transform: rotateX(155deg) translateY(-30px);
     }
 
-    /* Pearl Seam SVG */
-    .envelope-seams {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 5;
-      pointer-events: none;
-      transition: opacity 0.45s ease;
-    }
-    .envelope-layer.opened .envelope-seams {
-      opacity: 0;
-    }
-
-    /* Pearl Wax Seal Pulse */
+    /* Soft Golden Pulse on the Image's Wax Seal */
     @keyframes sealPulse {
       0%, 100% {
         transform: translate(-50%, -50%) scale(1);
-        filter: drop-shadow(0 10px 18px rgba(72, 56, 26, 0.38));
+        box-shadow: 0 0 0 0 rgba(217, 173, 78, 0.48);
       }
       50% {
-        transform: translate(-50%, -50%) scale(1.035);
-        filter: drop-shadow(0 14px 24px rgba(132, 102, 44, 0.48));
+        transform: translate(-50%, -50%) scale(1.02);
+        box-shadow: 0 0 0 14px rgba(217, 173, 78, 0);
       }
     }
 
     .wax-seal-btn {
       position: absolute;
       left: 50%;
-      top: 52%;
+      top: 52.25%;
       transform: translate(-50%, -50%);
-      width: clamp(134px, 34vw, 152px);
-      height: clamp(134px, 34vw, 152px);
+      width: 34%;
+      height: 20%;
+      border-radius: 9999px;
       z-index: 10;
       cursor: pointer;
       border: none;
       background: transparent;
-      padding: 0;
       animation: sealPulse 2.8s infinite ease-in-out;
       transition: transform 0.35s ease, opacity 0.35s ease;
-      display: flex;
-      align-items: center;
-      justify-content: center;
       touch-action: manipulation;
     }
 
     .wax-seal-btn:active {
-      transform: translate(-50%, -50%) scale(0.95);
+      transform: translate(-50%, -50%) scale(0.96);
     }
 
-    .envelope-layer.opened .wax-seal-btn {
+    .envelope-layer.opened .wax-seal-btn,
+    .envelope-layer.opened .tap-pill-hitbox {
       opacity: 0;
-      transform: translate(-50%, -50%) scale(0.5);
       pointer-events: none;
     }
 
-    .envelope-tap-hint {
+    .tap-pill-hitbox {
       position: absolute;
       left: 50%;
-      top: 66%;
-      transform: translateX(-50%);
-      z-index: 9;
-      pointer-events: none;
-      transition: opacity 0.3s ease;
-    }
-    .envelope-layer.opened .envelope-tap-hint {
-      opacity: 0;
+      top: 66.8%;
+      transform: translate(-50%, -50%);
+      width: 49%;
+      height: 5.5%;
+      border-radius: 9999px;
+      z-index: 10;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      touch-action: manipulation;
     }
 
     /* =========================================================
@@ -461,150 +456,18 @@
     </svg>
 
     <!-- =========================================================
-         1. OUTSIDE VIEW: CHAMPAGNE-GOLD ENVELOPE WITH PEARLS & AH SEAL
+         1. OUTSIDE VIEW: EXACT REFERENCE ENVELOPE COVER
          ========================================================= -->
     <section id="envelopeLayer" class="envelope-layer" aria-label="Wedding Invitation Envelope Cover">
       <div class="flap flap-left" aria-hidden="true"></div>
       <div class="flap flap-right" aria-hidden="true"></div>
       <div class="flap flap-bottom" aria-hidden="true"></div>
+      <div class="flap flap-top" aria-hidden="true"></div>
+      <div class="envelope-still" aria-hidden="true"></div>
 
-      <!-- Top Flap with Golden Embossed Printed Lotus Crest -->
-      <div class="flap flap-top" aria-hidden="true">
-        <svg class="absolute left-1/2 top-[5%] -translate-x-1/2 w-[58%] max-w-[248px] h-auto pointer-events-none" viewBox="0 0 240 200" fill="none">
-          <defs>
-            <linearGradient id="lotusFoilStroke" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#fff4c4"/>
-              <stop offset="35%" stop-color="#e3c067"/>
-              <stop offset="70%" stop-color="#b48a34"/>
-              <stop offset="100%" stop-color="#f5dc8f"/>
-            </linearGradient>
-            <linearGradient id="lotusFoilFill" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#fff3c9" stop-opacity="0.34"/>
-              <stop offset="55%" stop-color="#e5c570" stop-opacity="0.22"/>
-              <stop offset="100%" stop-color="#b08834" stop-opacity="0.16"/>
-            </linearGradient>
-            <filter id="goldEmboss" x="-10%" y="-10%" width="120%" height="120%">
-              <feDropShadow dx="0" dy="1.1" stdDeviation="0.8" flood-color="#6b521c" flood-opacity="0.45"/>
-            </filter>
-          </defs>
-
-          <g filter="url(#goldEmboss)" stroke="url(#lotusFoilStroke)" stroke-linecap="round" stroke-linejoin="round">
-            <!-- Outer Scalloped Lotus Mandala Ring & Filigree Dots -->
-            <path d="M120 14 C156 16, 198 48, 204 94 C208 134, 166 168, 120 184 C74 168, 32 134, 36 94 C42 48, 84 16, 120 14 Z" stroke-width="0.9" stroke-dasharray="2 3.5" opacity="0.65"/>
-
-            <!-- Central Sacred Lotus Blossom (Top Crown) -->
-            <g fill="url(#lotusFoilFill)" stroke-width="1.35">
-              <!-- Outer Wide Petals -->
-              <path d="M120 74 C96 72, 74 56, 70 36 C88 38, 106 50, 120 74 Z"/>
-              <path d="M120 74 C144 72, 166 56, 170 36 C152 38, 134 50, 120 74 Z"/>
-              <!-- Mid Petals -->
-              <path d="M120 74 C98 62, 86 40, 92 20 C106 28, 115 48, 120 74 Z"/>
-              <path d="M120 74 C142 62, 154 40, 148 20 C134 28, 125 48, 120 74 Z"/>
-              <!-- Inner Upright Petals -->
-              <path d="M120 74 C106 56, 104 34, 110 18 C116 32, 118 52, 120 74 Z"/>
-              <path d="M120 74 C134 56, 136 34, 130 18 C124 32, 122 52, 120 74 Z"/>
-              <!-- Center Hero Petal -->
-              <path d="M120 10 C129 28, 130 54, 120 74 C110 54, 111 28, 120 10 Z" fill="rgba(255,244,200,0.42)"/>
-            </g>
-            <!-- Delicate Petal Veins on Center Lotus -->
-            <g stroke-width="0.7" opacity="0.75">
-              <path d="M120 70 V18"/>
-              <path d="M117 68 Q104 48 96 27 M123 68 Q136 48 144 27"/>
-              <path d="M113 70 Q94 60 76 42 M127 70 Q146 60 164 42"/>
-            </g>
-
-            <!-- Central Stem & Ornamental Lotus Calyx -->
-            <path d="M120 74 V182" stroke-width="1.6"/>
-            <path d="M105 78 Q120 86 135 78 Q120 92 120 92 Q120 92 105 78 Z" fill="url(#lotusFoilFill)" stroke-width="1.2"/>
-
-            <!-- Left & Right Secondary Lotus Blooms + Curling Floral Vines -->
-            <g fill="url(#lotusFoilFill)" stroke-width="1.25">
-              <!-- Left Vine & Side Lotus -->
-              <path d="M120 96 C94 94, 68 82, 52 96 C44 104, 48 122, 62 126 C78 130, 96 114, 120 108" fill="none"/>
-              <path d="M62 114 C48 106, 40 94, 44 80 C56 84, 62 96, 62 114 Z"/>
-              <path d="M62 114 C56 96, 60 80, 68 72 C72 86, 70 100, 62 114 Z"/>
-              <path d="M62 114 C68 100, 80 88, 90 88 C82 100, 74 110, 62 114 Z"/>
-              <!-- Left Lower Bud & Scroll Leaf -->
-              <path d="M120 128 C98 130, 78 142, 68 136 C60 130, 68 118, 78 124" fill="none"/>
-              <path d="M120 144 C100 146, 86 158, 94 166 C104 170, 114 158, 120 148"/>
-              <path d="M120 164 C108 164, 102 172, 108 178 C114 180, 118 174, 120 168"/>
-
-              <!-- Right Vine & Side Lotus (Mirrored) -->
-              <path d="M120 96 C146 94, 172 82, 188 96 C196 104, 192 122, 178 126 C162 130, 144 114, 120 108" fill="none"/>
-              <path d="M178 114 C192 106, 200 94, 196 80 C184 84, 178 96, 178 114 Z"/>
-              <path d="M178 114 C184 96, 180 80, 172 72 C168 86, 170 100, 178 114 Z"/>
-              <path d="M178 114 C172 100, 160 88, 150 88 C158 100, 166 110, 178 114 Z"/>
-              <!-- Right Lower Bud & Scroll Leaf -->
-              <path d="M120 128 C142 130, 162 142, 172 136 C180 130, 172 118, 162 124" fill="none"/>
-              <path d="M120 144 C140 146, 154 158, 146 166 C136 170, 126 158, 120 148"/>
-              <path d="M120 164 C132 164, 138 172, 132 178 C126 180, 122 174, 120 168"/>
-            </g>
-
-            <!-- Embossed Golden Seed Dots & Accents -->
-            <g fill="url(#lotusFoilStroke)" stroke="none">
-              <circle cx="80" cy="64" r="2.1"/>
-              <circle cx="160" cy="64" r="2.1"/>
-              <circle cx="48" cy="116" r="2.2"/>
-              <circle cx="192" cy="116" r="2.2"/>
-              <circle cx="78" cy="150" r="2"/>
-              <circle cx="162" cy="150" r="2"/>
-              <circle cx="120" cy="186" r="2.4"/>
-            </g>
-          </g>
-        </svg>
-      </div>
-
-      <!-- Lower Subtle Creases & Pearl-Beaded Top Flap Seams -->
-      <svg class="envelope-seams" viewBox="0 0 400 720" preserveAspectRatio="none">
-        <!-- Soft Bottom Flap Crease Lines -->
-        <line x1="0" y1="518" x2="200" y2="374" stroke="rgba(128,108,58,0.34)" stroke-width="1.6"/>
-        <line x1="400" y1="518" x2="200" y2="374" stroke="rgba(128,108,58,0.34)" stroke-width="1.6"/>
-        <line x1="0" y1="519.5" x2="200" y2="375.5" stroke="rgba(255,248,225,0.45)" stroke-width="1.2"/>
-        <line x1="400" y1="519.5" x2="200" y2="375.5" stroke="rgba(255,248,225,0.45)" stroke-width="1.2"/>
-
-        <!-- Top Flap Drop Shadow -->
-        <polyline points="0,231 200,375 400,231" fill="none" stroke="rgba(78,60,24,0.28)" stroke-width="9" stroke-linecap="round"/>
-
-        <!-- Pearl Strings Generated Cleanly Along Both Top Flap Diagonals -->
-        <g id="pearlBeadsGroup"></g>
-      </svg>
-
-      <!-- Organic Pearl-Ivory Wax Seal with User's AH Logo -->
-      <button id="tapToOpenBtn" type="button" onclick="openEnvelope()" class="wax-seal-btn" aria-label="Tap to Open Wedding Invitation">
-        <svg class="w-full h-full overflow-visible" viewBox="0 0 160 160" fill="none">
-          <defs>
-            <radialGradient id="waxRimGrad" cx="35%" cy="30%" r="72%">
-              <stop offset="0%" stop-color="#ffffff"/>
-              <stop offset="42%" stop-color="#f2ead9"/>
-              <stop offset="78%" stop-color="#d2c3a4"/>
-              <stop offset="100%" stop-color="#9e8e6e"/>
-            </radialGradient>
-            <radialGradient id="waxCenterGrad" cx="42%" cy="36%" r="65%">
-              <stop offset="0%" stop-color="#fffdf8"/>
-              <stop offset="68%" stop-color="#efe6d3"/>
-              <stop offset="100%" stop-color="#d9cbb0"/>
-            </radialGradient>
-          </defs>
-          <!-- Organic Hand-Stamped Wax Blob -->
-          <path d="M80 8 C96 7, 114 14, 128 22 C142 30, 148 48, 150 66 C153 84, 150 105, 140 121 C130 136, 112 146, 94 150 C76 154, 54 148, 39 138 C23 128, 12 110, 10 92 C7 72, 12 52, 22 36 C32 21, 56 9, 80 8 Z" fill="url(#waxRimGrad)" stroke="rgba(255,255,255,0.7)" stroke-width="1.2"/>
-          <!-- Inner Recessed Wax Circle -->
-          <circle cx="80" cy="79" r="53" fill="url(#waxCenterGrad)" stroke="#c7b798" stroke-width="2"/>
-          <circle cx="80" cy="79" r="49" stroke="rgba(255,255,255,0.65)" stroke-width="1"/>
-        </svg>
-        <!-- User's AH Logo Inside the Wax Seal -->
-        <img
-          src="assets/ah-logo.png"
-          alt="Aditi and Hrishikesh Monogram"
-          class="absolute w-[62%] h-auto object-contain pointer-events-none select-none drop-shadow-[0_1px_2px_rgba(92,62,22,0.28)]"
-        />
-      </button>
-
-      <!-- Gentle Tap to Open Label Below Wax Seal -->
-      <div class="envelope-tap-hint flex flex-col items-center text-center">
-        <span class="px-4 py-1 rounded-full bg-[#fbf5e2]/85 border border-[#b89b55]/70 text-[10.5px] uppercase tracking-[0.22em] font-semibold text-[#6e5423] shadow-sm backdrop-blur-sm">
-          Tap Seal to Open
-        </span>
-      </div>
+      <!-- Clickable Overlays on Wax Seal and "TAP SEAL TO OPEN" Pill -->
+      <button id="tapToOpenBtn" type="button" onclick="openEnvelope()" class="wax-seal-btn" aria-label="Tap Seal to Open Wedding Invitation"></button>
+      <button type="button" onclick="openEnvelope()" class="tap-pill-hitbox" aria-label="Open Wedding Invitation"></button>
     </section>
 
 
@@ -949,35 +812,6 @@
   </main>
 
   <script>
-    // =========================================================
-    // 0. GENERATE LUMINOUS PEARL BEAD STRINGS ON ENVELOPE SEAMS
-    // =========================================================
-    (function renderEnvelopePearls() {
-      const group = document.getElementById('pearlBeadsGroup');
-      if (!group) return;
-      const svgNS = 'http://www.w3.org/2000/svg';
-      const steps = 19;
-
-      function addPearlLine(x1, y1, x2, y2) {
-        for (let i = 0; i <= steps; i++) {
-          const t = i / steps;
-          const cx = x1 + (x2 - x1) * t;
-          const cy = y1 + (y2 - y1) * t;
-          const c = document.createElementNS(svgNS, 'circle');
-          c.setAttribute('cx', cx.toFixed(1));
-          c.setAttribute('cy', cy.toFixed(1));
-          c.setAttribute('r', '6.2');
-          c.setAttribute('fill', 'url(#pearlGrad)');
-          c.setAttribute('stroke', 'rgba(130, 108, 66, 0.38)');
-          c.setAttribute('stroke-width', '0.6');
-          group.appendChild(c);
-        }
-      }
-
-      addPearlLine(4, 233, 194, 370);
-      addPearlLine(396, 233, 206, 370);
-    })();
-
     // =========================================================
     // 1. ENVELOPE OPEN ANIMATION & LOOPING WEDDING AUDIO
     // =========================================================
