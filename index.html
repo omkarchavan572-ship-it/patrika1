@@ -9,10 +9,9 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Aditi &amp; Hrishikesh | Wedding Patrika" />
   <meta property="og:description" content="Tap to open the Wedding Invitation • 18th &amp; 19th Dec 2026 • Mahasainik Darbar Hall, Kolhapur" />
-  <meta property="og:image" content="assets/couple.jpg" />
+  <meta property="og:image" content="assets/ah-logo.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preload" as="image" href="assets/ah-logo.png" />
-  <link rel="preload" as="image" href="assets/couple.jpg" />
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts -->
@@ -270,31 +269,6 @@
     .inside-card-scroll::-webkit-scrollbar-thumb {
       background: rgba(165, 74, 46, 0.45);
       border-radius: 9999px;
-    }
-
-    /* Royal Rajasthani Jharokha Photo Frame */
-    .jharokha-photo-frame {
-      position: relative;
-      width: min(214px, 53vw);
-      height: clamp(210px, 33.5dvh, 272px);
-      margin: 0 auto;
-      border-radius: 120px 120px 12px 12px;
-      padding: 5px;
-      background: linear-gradient(145deg, #a67f32 0%, #f5df9c 28%, #c79f4b 52%, #fff3c7 76%, #8f6b24 100%);
-      box-shadow:
-        0 12px 28px rgba(92, 62, 22, 0.22),
-        0 0 0 1px rgba(132, 112, 52, 0.4),
-        inset 0 0 6px rgba(255, 249, 226, 0.85);
-    }
-
-    .jharokha-photo-inner {
-      width: 100%;
-      height: 100%;
-      border-radius: 115px 115px 8px 8px;
-      overflow: hidden;
-      position: relative;
-      background: #efe3be;
-      border: 1.5px solid rgba(255, 248, 225, 0.9);
     }
 
     /* Heritage Parchment Card */
@@ -650,14 +624,14 @@
           <circle cx="76" cy="180" r="6" fill="#c4503c"/>
         </svg>
 
-        <!-- SECTION 1: HERO (LOGO, INVOCATION, COUPLE JHAROKHA, NAMES) -->
-        <header class="text-center reveal-item relative z-10 px-6 -mt-[84px]">
-          <!-- User's AH Monogram Logo -->
+        <!-- SECTION 1: HERO (INVOCATION, AH LOGO CENTERPIECE, NAMES) -->
+        <header class="text-center reveal-item relative z-10 px-6 -mt-[82px]">
+          <!-- Ganesha Emblem + Invocation -->
           <div class="inline-flex flex-col items-center justify-center mb-1">
             <img
-              src="assets/ah-logo.png"
-              alt="Aditi and Hrishikesh Monogram"
-              class="w-[92px] min-[390px]:w-[102px] h-auto object-contain mb-1 drop-shadow-[0_3px_8px_rgba(122,86,28,0.18)] select-none pointer-events-none"
+              src="assets/ganesha-emblem.png"
+              alt="Lord Ganesha"
+              class="w-[60px] min-[390px]:w-[66px] h-auto object-contain mb-1 select-none pointer-events-none"
             />
             <p class="font-serif-royal font-semibold text-[11.5px] min-[390px]:text-[12.5px] tracking-[0.22em] uppercase text-[#7c6629] flex items-center justify-center gap-2">
               <span class="opacity-70">||</span>
@@ -670,25 +644,15 @@
             With the blessings of Almighty and our beloved elders, we cordially invite you to grace the auspicious wedding ceremony of
           </p>
 
-          <!-- Couple Photo inside Royal Golden Jharokha Arch -->
-          <div class="mt-4 mb-3 relative">
-            <div class="jharokha-photo-frame">
-              <div class="jharokha-photo-inner">
-                <img
-                  id="couplePhotoImg"
-                  src="assets/couple.jpg"
-                  alt="Aditi and Hrishikesh"
-                  class="w-full h-full object-cover object-top select-none pointer-events-none"
-                />
-                <div class="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#3b2212]/40 to-transparent pointer-events-none"></div>
-              </div>
-              <!-- Corner Lotus Accents Hugging Jharokha Base -->
-              <svg class="absolute -bottom-3 -left-6 w-14 h-12 pointer-events-none" viewBox="0 0 60 50" fill="none">
-                <use href="#pinkLotusBloom" transform="translate(26 32) scale(0.85)"/>
-              </svg>
-              <svg class="absolute -bottom-3 -right-6 w-14 h-12 pointer-events-none" viewBox="0 0 60 50" fill="none">
-                <use href="#pinkLotusBloom" transform="translate(34 32) scale(-0.85 0.85)"/>
-              </svg>
+          <!-- User's AH Monogram Logo Centerpiece -->
+          <div class="mt-4 mb-3 relative flex items-center justify-center">
+            <div class="relative inline-flex items-center justify-center px-4 py-2">
+              <div class="absolute inset-4 rounded-full bg-[#fffaf0]/65 blur-xl pointer-events-none"></div>
+              <img
+                src="assets/ah-logo.png"
+                alt="Aditi and Hrishikesh Monogram"
+                class="relative w-[225px] min-[390px]:w-[248px] h-auto object-contain drop-shadow-[0_6px_14px_rgba(122,86,28,0.22)] select-none pointer-events-none"
+              />
             </div>
           </div>
 
