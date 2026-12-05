@@ -468,29 +468,88 @@
       <div class="flap flap-right" aria-hidden="true"></div>
       <div class="flap flap-bottom" aria-hidden="true"></div>
 
-      <!-- Top Flap with Embossed Golden Damask Crest -->
+      <!-- Top Flap with Golden Embossed Printed Lotus Crest -->
       <div class="flap flap-top" aria-hidden="true">
-        <svg class="absolute left-1/2 top-[6%] -translate-x-1/2 w-[56%] max-w-[240px] h-auto opacity-85 pointer-events-none" viewBox="0 0 220 190" fill="none">
-          <!-- Ornate Damask Medallion Inspired by Reference -->
-          <g stroke="url(#damaskGold)" stroke-width="1.35" fill="rgba(255,244,205,0.16)">
-            <!-- Center Crown Palmette -->
-            <path d="M110 14 C118 24, 126 28, 122 40 C115 36, 112 36, 110 46 C108 36, 105 36, 98 40 C94 28, 102 24, 110 14 Z"/>
-            <path d="M110 46 L110 174" stroke-width="1.8"/>
-            <!-- Symmetrical Damask Scrolls -->
-            <path d="M110 58 C88 46, 62 56, 56 76 C66 72, 82 72, 92 84 C98 74, 104 68, 110 68"/>
-            <path d="M110 58 C132 46, 158 56, 164 76 C154 72, 138 72, 128 84 C122 74, 116 68, 110 68"/>
-            <path d="M110 92 C78 82, 46 98, 40 122 C54 114, 72 114, 86 126 C94 112, 102 104, 110 104"/>
-            <path d="M110 92 C142 82, 174 98, 180 122 C166 114, 148 114, 134 126 C126 112, 118 104, 110 104"/>
-            <path d="M110 130 C82 126, 60 140, 56 156 C70 148, 86 148, 98 158 C104 150, 108 144, 110 144"/>
-            <path d="M110 130 C138 126, 160 140, 164 156 C150 148, 134 148, 122 158 C116 150, 112 144, 110 144"/>
-            <!-- Outer Dotted Flourishes -->
-            <path d="M110 26 C70 28, 34 62, 30 106 C30 138, 68 164, 110 174 C152 164, 190 138, 190 106 C186 62, 150 28, 110 26 Z" stroke-dasharray="3 4" fill="none" opacity="0.7"/>
-            <circle cx="80" cy="40" r="3.2"/>
-            <circle cx="140" cy="40" r="3.2"/>
-            <circle cx="54" cy="94" r="3.5"/>
-            <circle cx="166" cy="94" r="3.5"/>
-            <circle cx="72" cy="144" r="3"/>
-            <circle cx="148" cy="144" r="3"/>
+        <svg class="absolute left-1/2 top-[5%] -translate-x-1/2 w-[58%] max-w-[248px] h-auto pointer-events-none" viewBox="0 0 240 200" fill="none">
+          <defs>
+            <linearGradient id="lotusFoilStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fff4c4"/>
+              <stop offset="35%" stop-color="#e3c067"/>
+              <stop offset="70%" stop-color="#b48a34"/>
+              <stop offset="100%" stop-color="#f5dc8f"/>
+            </linearGradient>
+            <linearGradient id="lotusFoilFill" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#fff3c9" stop-opacity="0.34"/>
+              <stop offset="55%" stop-color="#e5c570" stop-opacity="0.22"/>
+              <stop offset="100%" stop-color="#b08834" stop-opacity="0.16"/>
+            </linearGradient>
+            <filter id="goldEmboss" x="-10%" y="-10%" width="120%" height="120%">
+              <feDropShadow dx="0" dy="1.1" stdDeviation="0.8" flood-color="#6b521c" flood-opacity="0.45"/>
+            </filter>
+          </defs>
+
+          <g filter="url(#goldEmboss)" stroke="url(#lotusFoilStroke)" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Outer Scalloped Lotus Mandala Ring & Filigree Dots -->
+            <path d="M120 14 C156 16, 198 48, 204 94 C208 134, 166 168, 120 184 C74 168, 32 134, 36 94 C42 48, 84 16, 120 14 Z" stroke-width="0.9" stroke-dasharray="2 3.5" opacity="0.65"/>
+
+            <!-- Central Sacred Lotus Blossom (Top Crown) -->
+            <g fill="url(#lotusFoilFill)" stroke-width="1.35">
+              <!-- Outer Wide Petals -->
+              <path d="M120 74 C96 72, 74 56, 70 36 C88 38, 106 50, 120 74 Z"/>
+              <path d="M120 74 C144 72, 166 56, 170 36 C152 38, 134 50, 120 74 Z"/>
+              <!-- Mid Petals -->
+              <path d="M120 74 C98 62, 86 40, 92 20 C106 28, 115 48, 120 74 Z"/>
+              <path d="M120 74 C142 62, 154 40, 148 20 C134 28, 125 48, 120 74 Z"/>
+              <!-- Inner Upright Petals -->
+              <path d="M120 74 C106 56, 104 34, 110 18 C116 32, 118 52, 120 74 Z"/>
+              <path d="M120 74 C134 56, 136 34, 130 18 C124 32, 122 52, 120 74 Z"/>
+              <!-- Center Hero Petal -->
+              <path d="M120 10 C129 28, 130 54, 120 74 C110 54, 111 28, 120 10 Z" fill="rgba(255,244,200,0.42)"/>
+            </g>
+            <!-- Delicate Petal Veins on Center Lotus -->
+            <g stroke-width="0.7" opacity="0.75">
+              <path d="M120 70 V18"/>
+              <path d="M117 68 Q104 48 96 27 M123 68 Q136 48 144 27"/>
+              <path d="M113 70 Q94 60 76 42 M127 70 Q146 60 164 42"/>
+            </g>
+
+            <!-- Central Stem & Ornamental Lotus Calyx -->
+            <path d="M120 74 V182" stroke-width="1.6"/>
+            <path d="M105 78 Q120 86 135 78 Q120 92 120 92 Q120 92 105 78 Z" fill="url(#lotusFoilFill)" stroke-width="1.2"/>
+
+            <!-- Left & Right Secondary Lotus Blooms + Curling Floral Vines -->
+            <g fill="url(#lotusFoilFill)" stroke-width="1.25">
+              <!-- Left Vine & Side Lotus -->
+              <path d="M120 96 C94 94, 68 82, 52 96 C44 104, 48 122, 62 126 C78 130, 96 114, 120 108" fill="none"/>
+              <path d="M62 114 C48 106, 40 94, 44 80 C56 84, 62 96, 62 114 Z"/>
+              <path d="M62 114 C56 96, 60 80, 68 72 C72 86, 70 100, 62 114 Z"/>
+              <path d="M62 114 C68 100, 80 88, 90 88 C82 100, 74 110, 62 114 Z"/>
+              <!-- Left Lower Bud & Scroll Leaf -->
+              <path d="M120 128 C98 130, 78 142, 68 136 C60 130, 68 118, 78 124" fill="none"/>
+              <path d="M120 144 C100 146, 86 158, 94 166 C104 170, 114 158, 120 148"/>
+              <path d="M120 164 C108 164, 102 172, 108 178 C114 180, 118 174, 120 168"/>
+
+              <!-- Right Vine & Side Lotus (Mirrored) -->
+              <path d="M120 96 C146 94, 172 82, 188 96 C196 104, 192 122, 178 126 C162 130, 144 114, 120 108" fill="none"/>
+              <path d="M178 114 C192 106, 200 94, 196 80 C184 84, 178 96, 178 114 Z"/>
+              <path d="M178 114 C184 96, 180 80, 172 72 C168 86, 170 100, 178 114 Z"/>
+              <path d="M178 114 C172 100, 160 88, 150 88 C158 100, 166 110, 178 114 Z"/>
+              <!-- Right Lower Bud & Scroll Leaf -->
+              <path d="M120 128 C142 130, 162 142, 172 136 C180 130, 172 118, 162 124" fill="none"/>
+              <path d="M120 144 C140 146, 154 158, 146 166 C136 170, 126 158, 120 148"/>
+              <path d="M120 164 C132 164, 138 172, 132 178 C126 180, 122 174, 120 168"/>
+            </g>
+
+            <!-- Embossed Golden Seed Dots & Accents -->
+            <g fill="url(#lotusFoilStroke)" stroke="none">
+              <circle cx="80" cy="64" r="2.1"/>
+              <circle cx="160" cy="64" r="2.1"/>
+              <circle cx="48" cy="116" r="2.2"/>
+              <circle cx="192" cy="116" r="2.2"/>
+              <circle cx="78" cy="150" r="2"/>
+              <circle cx="162" cy="150" r="2"/>
+              <circle cx="120" cy="186" r="2.4"/>
+            </g>
           </g>
         </svg>
       </div>
